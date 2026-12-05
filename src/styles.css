@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@100..900&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --primary: #FFA100;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #FFA100;
+    --radius: 0.5rem;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --popover: #ffffff;
+    --popover-foreground: #171717;
+    --primary-orange: #FFA100;
+    --playstore-button-bg: #1B1C1E;
+    --faqs-color: #F1E7FF;
+    --purple-gradient: linear-gradient(45deg, #141e6c, #090e34);
+    --orange-gradient: linear-gradient(45deg, #ffac39, #fb9401);
+    --yellow-gradient: linear-gradient(45deg, #ffe57f, #facc15);
+    --green-gradient: linear-gradient(45deg, #35dfbc, #22bb9c);
+    --blue-gradient: linear-gradient(45deg, #5e81ff, #335ef7);
+    --red-gradient: linear-gradient(45deg, #ff8a9b, #ff4d67);
+    --font-sans: "Urbanist", system-ui, Avenir, Helvetica, Arial, sans-serif;
+    --auth-input-bg: #ffffff;
+    --dark1: #181A20;
+    --green: #00A742;
+}
+
+.dark {
+    --background: #181A20;
+    --foreground: #ededed;
+    --card: #1F222A;
+    --card-foreground: #ededed;
+    --popover: #1F222A;
+    --popover-foreground: #ededed;
+    --primary: #FFA100;
+    --primary-foreground: #ffffff;
+    --secondary: #1F222A;
+    --secondary-foreground: #ededed;
+    --muted: #262626;
+    --muted-foreground: #a1a1aa;
+    --accent: #262626;
+    --accent-foreground: #ededed;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #ffffff1a;
+    --input: #ffffff26;
+    --ring: #FFA100;
+    --auth-input-bg: #35383F;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-auth-input-bg: var(--auth-input-bg);
+    --color-dark1: var(--dark1);
+    --color-green: var(--green);
+    --font-sans: var(--font-sans);
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .receipt-print, .receipt-print * {
+        visibility: visible;
+    }
+    .receipt-print {
+        position: fixed;
+        inset: 0;
+        background: white !important;
+        color: black !important;
+        padding: 24px;
+        max-width: none;
+        box-shadow: none;
+        border: none;
+    }
+    .receipt-print .no-print {
+        display: none !important;
+    }
+}
+
+@layer base {
+    button:not(:disabled), [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+    }
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+    html {
+        font-family: var(--font-sans);
+    }
+}
+
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+    -webkit-text-fill-color: var(--foreground);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* text gradient */
+.purple-text-gradient {
+    background: var(--purple-gradient);
+    background-clip: text;
+    color: transparent;
+}
+.orange-text-gradient {
+    background: var(--orange-gradient);
+    background-clip: text;
+    color: transparent;
+}
+.yellow-text-gradient {
+    background: var(--yellow-gradient);
+    background-clip: text;
+    color: transparent;
+}
+.blue-text-gradient {
+    background: var(--blue-gradient);
+    background-clip: text;
+    color: transparent;
+}
+.green-text-gradient {
+    background: var(--green-gradient);
+    background-clip: text;
+    color: transparent;
+}
+.red-text-gradient {
+    background: var(--red-gradient);
+    background-clip: text;
+    color: transparent;
+}
+
+/* shape gradients */
+.purple-gradient {
+    background: var(--purple-gradient);
+}
+.orange-gradient {
+    background: var(--orange-gradient);
+}
+.yellow-gradient {
+    background: var(--yellow-gradient);
+}
+.blue-gradient {
+    background: var(--blue-gradient);
+}
+.green-gradient {
+    background: var(--green-gradient);
+}
+.red-gradient {
+    background: var(--red-gradient);
+}
+
+/* gradient border */
+.orange-gradient-border {
+    border: 2px solid #fb9401;
+    border-radius: 2px;
+    background-color: transparent;
+}
+.red-gradient-border {
+    border: 2px solid #ff4d67;
+    border-radius: 2px;
+    background-color: transparent;
+}
+.yellow-gradient-border {
+    border: 2px solid #facc15;
+    border-radius: 2px;
+    background-color: transparent;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
