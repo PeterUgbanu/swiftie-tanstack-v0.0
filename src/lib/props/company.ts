@@ -28,3 +28,10 @@ export interface SwiftieServiceComponentProp {
     image: string;
     textToRight?: boolean;
 }
+
+export interface CompanyNavItem {
+    to: string
+    label: string
+    exact?: boolean
+    onClick?: () => void
+}

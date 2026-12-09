@@ -1,6 +1,8 @@
 
 export const SWIFTIE_LOGO="/assets/swiftie-logo.svg";
-export const GOOGLE_PLAY_ICON="/assets/google-play-icon.svg";
+export const GOOGLE_PLAY_ICON_COLOR="/assets/google-play-icon.svg";
+export const APPLE_ICON="/assets/apple-logo.svg";
+export const GOOGLE_PLAY_ICON="/assets/google-logo.svg";
 export const FILLED_YELLOW_DOT_GRID="/assets/yellow-dot-grid-filled.svg";
 export const YELLOW_DOT_GRID="/assets/yellow-dot-grid.svg";
 export const FILLED_PURPLE_DOT_GRID="/assets/purple-dot-grid-filled.svg";
