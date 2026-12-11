@@ -1,35 +1,41 @@
+import { z } from 'zod/v4';
+import { toast } from 'sonner';
+import { useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
+import { cn } from '#/lib/utils';
+import { HERO_IMAGE } from '#/lib/images';
+import { getErrorMessage } from '#/lib/error';
+import { NIGERIAN_STATES } from '#/lib/constants';
 import { joinWaitlistMutation } from '#/mutations';
 import { waitlistLeaderboardQuery } from '#/queries';
-import { HERO_IMAGE } from '#/lib/images';
-import { NIGERIAN_STATES } from '#/lib/constants';
 
+import { Input } from '#/components/ui/input';
+import { Label } from '#/components/ui/label';
+import { Button } from '#/components/ui/button';
 import { MarketingShell } from '#/components/shared/marketing-shell';
 import { ScrollUpButton } from '#/components/shared/scrollup-button';
-import { Button } from '#/components/ui/button';
-import { Label } from '#/components/ui/label';
-import { Input } from '#/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select';
-import { cn } from '#/lib/utils';
-
 
 
 export const Route = createFileRoute('/waitlist')({
+    validateSearch: z.object({referrer: z.string().regex(/^[A-Za-z0-9]{8}$/).optional().catch(undefined)}),
     component: WaitlistPage
 })
 
 function WaitlistPage() {
     const [step, setStep] = useState<'form' | 'success'>('form');
+    const { referrer } = Route.useSearch();
 
     const [nickname, setNickname] = useState('');
     const [email, setEmail] = useState('');
     const [state, setState] = useState('');
     const [country, setCountry] = useState('Nigeria');
-    const [referrerCode, setReferrerCode] = useState('');
+    const [referrerCode, setReferrerCode] = useState( referrer?.toUpperCase() ?? '' );
+    
+    const [referralCode, setReferralCode] = useState<string|null>();
     const [error, setError] = useState<string | null>(null);
 
     const queryClient = useQueryClient();
@@ -47,12 +53,14 @@ function WaitlistPage() {
         if (!nickname || !email || !state) return;
 
         try {
-            await joinMutation.mutateAsync({
+            const result = await joinMutation.mutateAsync({
                 email, nickname, state, country, referrer_code: referrerCode || undefined
             });
+            setReferralCode(result.referral_code);
             setStep("success");
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Something went wrong");
+        } catch (error) {
+            const message = getErrorMessage(error)
+            setError(message);
         }
     };
 
@@ -64,7 +72,10 @@ function WaitlistPage() {
     const pagination = leaderBoardData?.pagination ?? { 
         page: 1, limit, total: 0, totalPages: 0, hasNextPage: false, hasPreviousPage: false 
     };
-    const filteredLeaderboard = entries.filter((entry: any) => 
+    const rankedEntries = entries.map((entry, index: number) => ({
+        ...entry, rank: (pagination.page - 1) * pagination.limit + index + 1
+    }));
+    const filteredLeaderboard = rankedEntries.filter((entry) => 
         entry.nickname.toLowerCase().includes(search.toLowerCase())
     );
 
@@ -92,9 +103,35 @@ function WaitlistPage() {
         return pages;
     };
 
+    const handleShare = async () => {
+        if (!referralCode) return;
+        const url = new URL('/waitlist', window.location.origin);
+        url.searchParams.set('referrer', referralCode);
+
+        try {
+            const shareData = {
+                title: "Join Swiftie's Waitlist",
+                text: "Join Swiftie's waitlist using my referral link!",
+                url: url.toString(),
+            };
+            if (navigator.share) {
+                await navigator.share(shareData);
+            }
+            await navigator.clipboard.writeText(shareData.url);
+            toast.success('Referral link copied!', { description: 'Share it with your friends.' })
+        } catch (error) {
+            if (error instanceof Error && error.name !== 'AbortError') {
+                console.error('Unable to share referral link:', error);
+            }
+            toast.error('Unable to share referral link.');
+        } finally {
+            return;
+        }
+    };
+
     return (
         <MarketingShell>
-            <section className="p-6 md:p-12">
+            <section className="p-6 md:px-12">
                 <div className="max-w-6xl mx-auto">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         <div className="space-y-6">
@@ -158,7 +195,7 @@ function WaitlistPage() {
                                         </div>
                                     </div>
                                     <div>
-                                        <Label htmlFor="referral">Referral Code (Optional)</Label>
+                                        <Label htmlFor="referral">Referrer Code (Optional)</Label>
                                         <Input
                                             id="referral" type="text" placeholder="Enter referral code if you have one"
                                             value={referrerCode} onChange={(e) => setReferrerCode(e.target.value)} className="h-12 text-base mt-1"
@@ -188,18 +225,24 @@ function WaitlistPage() {
                                                 <p className="text-xs text-green-700 dark:text-green-300">
                                                     Refer others to join our waitlist and stand a chance to win an iPhone13 Pro Max or other prizes.
                                                 </p>
+                                                <p className="text-xs text-green-700 dark:text-green-300">
+                                                    Your referral count will increase as soon as your referral verifies their registration.
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="bg-primary/5 border border-primary/20 p-4 rounded-lg">
-                                        <p className="text-sm text-muted-foreground mb-2">Your referral code:</p>
-                                        <div className="flex items-center gap-2">
-                                            <code className="flex-1 bg-background border border-border rounded px-3 py-2 text-sm font-mono">
-                                                SWIFTIE{email.split('@')[0].toUpperCase()}
-                                            </code>
-                                            <Button size="sm">Share</Button>
+                                    { referralCode && (
+                                        <div className="bg-primary/5 border border-primary/20 p-4 rounded-lg">
+                                            <p className="text-sm text-muted-foreground mb-2">Your referral code:</p>
+                                            <div className="flex items-center gap-2">
+                                                <code className="flex-1 bg-background border border-border rounded px-3 py-2 text-sm">
+                                                    {referralCode}
+                                                </code>
+                                                <Button size="sm" onClick={handleShare}>Share</Button>
+                                            </div>
                                         </div>
-                                    </div>
+                                    )}
+                                    
                                 </div>
                             )}
 
@@ -212,7 +255,7 @@ function WaitlistPage() {
                 </div>
             </section>
             
-            <section className="p-6 md:p-12">
+            <section className="p-6 md:px-12">
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-10">
                         <div>
@@ -247,21 +290,21 @@ function WaitlistPage() {
                                     <tr key={entry.id} className="border-b border-border hover:bg-muted/50 transition-colors flex items-center">
                                         <td className="py-4 flex-1 text-xs sm:text-base">
                                             <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full font-bold ${
-                                                entry.id === 1 ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400" :
-                                                entry.id === 2 ? "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" :
-                                                entry.id === 3 ? "bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-400" :
+                                                entry.rank === 1 ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400" :
+                                                entry.rank === 2 ? "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" :
+                                                entry.rank === 3 ? "bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-400" :
                                                 "bg-muted text-muted-foreground"
                                             }`}>
-                                                {entry.id}
+                                                {entry.rank}
                                             </span>
                                         </td>
                                         <td className="py-4 flex-1 text-xs sm:text-base">{entry.nickname}</td>
                                         <td className="py-4 flex-1 text-xs sm:text-base">{entry.state}</td>
                                         <td className="py-4 flex-1 text-xs sm:text-base">{entry.referral_count}</td>
                                         <td className="py-3 flex-1 text-xs sm:text-base">
-                                            {[1, 2].includes(entry.id) ? (
+                                            {[1, 2].includes(entry.rank) ? (
                                                 <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-orange-100 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 font-medium">
-                                                    {entry.id === 1 ? "iPhone 13 Pro Max" : "Backpack"}
+                                                    {entry.rank === 1 ? "iPhone 13 Pro Max" : "Backpack"}
                                                 </span>
                                             ) : (
                                                 <span className="text-sm text-muted-foreground">...</span>

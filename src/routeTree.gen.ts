@@ -16,6 +16,7 @@ import { Route as JoinRouteImport } from './routes/join'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
 import { Route as ApiV0WaitlistRouteImport } from './routes/api/v0/waitlist'
+import { Route as ApiV0WaitlistTokenRouteImport } from './routes/api/v0/waitlist.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ApiV0WaitlistRoute = ApiV0WaitlistRouteImport.update({
   path: '/api/v0/waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV0WaitlistTokenRoute = ApiV0WaitlistTokenRouteImport.update({
+  id: '/$token',
+  path: '/$token',
+  getParentRoute: () => ApiV0WaitlistRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,7 +66,8 @@ export interface FileRoutesByFullPath {
   '/join': typeof JoinRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/api/v0/waitlist': typeof ApiV0WaitlistRoute
+  '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +76,8 @@ export interface FileRoutesByTo {
   '/join': typeof JoinRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/api/v0/waitlist': typeof ApiV0WaitlistRoute
+  '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +87,8 @@ export interface FileRoutesById {
   '/join': typeof JoinRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/api/v0/waitlist': typeof ApiV0WaitlistRoute
+  '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/waitlist'
     | '/api/v0/waitlist'
+    | '/api/v0/waitlist/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/waitlist'
     | '/api/v0/waitlist'
+    | '/api/v0/waitlist/$token'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/waitlist'
     | '/api/v0/waitlist'
+    | '/api/v0/waitlist/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,7 +130,7 @@ export interface RootRouteChildren {
   JoinRoute: typeof JoinRoute
   ServicesRoute: typeof ServicesRoute
   WaitlistRoute: typeof WaitlistRoute
-  ApiV0WaitlistRoute: typeof ApiV0WaitlistRoute
+  ApiV0WaitlistRoute: typeof ApiV0WaitlistRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -172,8 +184,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV0WaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v0/waitlist/$token': {
+      id: '/api/v0/waitlist/$token'
+      path: '/$token'
+      fullPath: '/api/v0/waitlist/$token'
+      preLoaderRoute: typeof ApiV0WaitlistTokenRouteImport
+      parentRoute: typeof ApiV0WaitlistRoute
+    }
   }
 }
+
+interface ApiV0WaitlistRouteChildren {
+  ApiV0WaitlistTokenRoute: typeof ApiV0WaitlistTokenRoute
+}
+
+const ApiV0WaitlistRouteChildren: ApiV0WaitlistRouteChildren = {
+  ApiV0WaitlistTokenRoute: ApiV0WaitlistTokenRoute,
+}
+
+const ApiV0WaitlistRouteWithChildren = ApiV0WaitlistRoute._addFileChildren(
+  ApiV0WaitlistRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -182,7 +213,7 @@ const rootRouteChildren: RootRouteChildren = {
   JoinRoute: JoinRoute,
   ServicesRoute: ServicesRoute,
   WaitlistRoute: WaitlistRoute,
-  ApiV0WaitlistRoute: ApiV0WaitlistRoute,
+  ApiV0WaitlistRoute: ApiV0WaitlistRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

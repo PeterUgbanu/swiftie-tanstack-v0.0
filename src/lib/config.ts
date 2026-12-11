@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
 
+
 dotenv.config({
     path: process.env.NODE_ENV === "production" ? ".env.production" : ".env.development",
 });
@@ -21,6 +22,8 @@ export const pool = new Pool({
 });
 
 export const db = drizzle({ client: pool });
+export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+export type DatabaseOrTransaction = typeof db | Transaction;
 
 export async function connectDB(): Promise<void> {
     try {

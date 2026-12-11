@@ -10,5 +10,6 @@ dist-ssr
 .output
 .vinxi
 .vscode
+drizzle
 __unconfig*
 todos.json

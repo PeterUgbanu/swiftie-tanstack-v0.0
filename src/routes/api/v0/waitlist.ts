@@ -1,40 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { AppError } from "#/lib/error";
 import { waitlistService } from "#/services";
 import type { InsertWaitlist } from "#/schema";
+import { errorStack, successResponse } from "#/lib/api-response";
 
 export const Route = createFileRoute("/api/v0/waitlist")({
     server: {
         handlers: {
             GET: async ({ request }) => {
                 const url = new URL(request.url);
-                const page = parseInt(url.searchParams.get("page") ?? "1", 10);
-                const limit = parseInt(url.searchParams.get("limit") ?? "20", 10);
-
+                const page = Math.max(1, Number(url.searchParams.get("page")) || 1);
+                const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit")) || 20));
                 try {
                     const result = await waitlistService.getAll(page, limit);
-                    return Response.json(result);
+                    return successResponse({ status: 200, message: "Success", data: result})
                 } catch (error) {
-                    if (error instanceof AppError) {
-                        return Response.json({ error: error.message }, { status: error.statusCode });
-                    }
-                    return Response.json({ error: "Internal server error" }, { status: 500 });
+                    return errorStack(error);
                 }
             },
 
             POST: async ({ request }) => {
                 const body = await request.json();
-                const { email, nickname, state, country, referrer_code } = body as InsertWaitlist;
-
                 try {
-                    const waitlist = await waitlistService.create({ email, nickname, state, country, referrer_code });
-                    return Response.json(waitlist, { status: 201 });
+                    const waitlist = await waitlistService.create(body as InsertWaitlist);
+                    return successResponse({status: 201, message: "Joined waitlist", data: waitlist})
                 } catch (error) {
-                    if (error instanceof AppError) {
-                        return Response.json({ error: error.message }, { status: error.statusCode });
-                    }
-                    return Response.json({ error: "Internal server error" }, { status: 500 });
+                    return errorStack(error);
                 }
             }
         },

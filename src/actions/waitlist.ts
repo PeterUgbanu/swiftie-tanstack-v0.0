@@ -8,9 +8,7 @@ export const getWaitlistLeaderboard = createServerFn({ method: "GET" })
         page: z.number().min(1).optional().default(1),
         limit: z.number().min(1).max(100).optional().default(20),
     }))
-    .handler(async ({ data }) => {
-        return waitlistService.getAll(data.page, data.limit);
-    });
+    .handler(async ({ data }) => await waitlistService.getAll(data.page, data.limit));
 
 export const joinWaitlist = createServerFn({ method: "POST" })
     .validator(z.object({
@@ -20,6 +18,4 @@ export const joinWaitlist = createServerFn({ method: "POST" })
         country: z.string().min(1).max(255),
         referrer_code: z.string().length(8).optional(),
     }))
-    .handler(async ({ data }) => {
-        return waitlistService.create(data);
-    });
+    .handler(async ({ data }) =>  await waitlistService.create(data));

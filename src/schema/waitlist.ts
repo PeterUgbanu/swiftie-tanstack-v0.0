@@ -11,17 +11,16 @@ export const waitlistTable = p.pgTable("waitlist", {
     referral_code: p.char({ length: 8 }).unique(),
     referral_count: p.integer().notNull().default(0),
     is_verified: p.boolean().default(false),
-    verification_token: p.varchar({ length: 64 }),
-    verification_expires_at: p.timestamp({ withTimezone: true }),
+    referrer_code: p.char({ length: 8 }),
     ...timestamps,
 });
 
 export const insertWaitlistSchema = z.object({
-    email: z.string().email().toLowerCase(),
+    email: z.email().toLowerCase(),
     nickname: z.string().min(1).max(255),
     state: z.string().min(1).max(255),
     country: z.string().min(1).max(255),
-    referrer_code: z.string().length(8).optional(),
+    referrer_code: z.string().regex(/^[A-Za-z0-9]{8}$/).optional(),
 });
 
 export type InsertWaitlist = z.infer<typeof insertWaitlistSchema>;
