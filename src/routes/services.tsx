@@ -4,7 +4,14 @@ import {
     PLUMBING_IMAGE, ELECTRICAL_IMAGE, SATELLITE_IMAGE
 } from '#/lib/images';
 import { MarketingShell } from '#/components/shared/marketing-shell';
-import type { ServiceTypeProp } from '#/lib/props';
+
+
+interface ServiceTypeProp {
+    title: string;
+    contentTitle: string;
+    content: string;
+    image: string;
+}
 
 function ServiceType(props: ServiceTypeProp) {
     return (

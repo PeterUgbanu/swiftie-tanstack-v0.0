@@ -1,4 +1,3 @@
 
-export * from "./waitlist";
-export * from "./token";
-export * from "./user";
+export * from "./tables/waitlist";
+export * from "./tables/auth-schema";

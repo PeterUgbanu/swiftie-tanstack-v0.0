@@ -1,7 +1,12 @@
+import { isNotFound, isRedirect } from "@tanstack/react-router";
 
 export class AppError extends Error {
-    constructor(message: string = "Internal server error", public readonly status: number = 500) {
-        super(message);
+    constructor(
+        message: string = "Internal server error", 
+        public readonly status: number = 500,
+        options?: ErrorOptions
+    ) {
+        super(message, options);
         this.name = "AppError";
         Error.captureStackTrace?.(this, this.constructor);
     }
@@ -50,26 +55,21 @@ export function mapDatabaseError(error: unknown): AppError | undefined {
     if (!dbError) return undefined;
 
     switch (dbError.code) {
-        case "23505": {
-            const constraint = dbError.constraint ?? dbError.constraint_name;
-            return AppError.conflict(`${constraint}: resource already exists.`);
-        }
-
-        case "23503":
-            return AppError.badRequest("The selected resource does not exist.");
-
-        case "23502":
-            return AppError.badRequest("Some required information is missing.");
-
-        case "23514":
-            return AppError.badRequest("Some provided information is invalid.");
-
-        case "40001":
-            return new AppError("The operation could not be completed. Please try again.");
-
-        default:
-            return undefined;
+        case "23505": return AppError.conflict('Resource already exists.');
+        case "23503": return AppError.badRequest("The selected resource does not exist.");
+        case "23502": return AppError.badRequest("Some required information is missing.");
+        case "23514": return AppError.badRequest("Some provided information is invalid.");
+        case "40001": return new AppError("The operation could not be completed. Please try again.");
+        default: return undefined;
     }
+}
+
+export function getErrorMessage(error: unknown, fallback = "Something went wrong. Please try again.") {
+    if (error instanceof Error && error.message) {
+        return error.message;
+    }
+
+    return fallback;
 }
 
 export function handleServerError(error: unknown): AppError {
@@ -79,16 +79,33 @@ export function handleServerError(error: unknown): AppError {
     if (databaseError) return databaseError;
 
     console.error("Unexpected server error:", {
-        name: error instanceof Error ? error.name : "UnknownError",
+        name: error instanceof Error ? error.message : "UnknownError",
     });
 
     return new AppError();
 }
 
-export function getErrorMessage(error: unknown, fallback = "Something went wrong. Please try again."): string {
-    if (error instanceof Error && error.message) {
-        return error.message;
+export function handleClientError(error: unknown): Error {
+    if (error instanceof Error) {
+        return error;
     }
 
-    return fallback;
+    return new Error(getErrorMessage(error));
+}
+
+export async function safeHandler<T>(callback: () => Promise<T>): Promise<T> {
+    try {
+        return await callback();
+    } catch (error) {
+        if (isRedirect(error) || isNotFound(error)) {
+            throw error;
+        }
+        throw handleServerError(error);
+    }
+}
+
+export async function callServerFn<T, R>(handler: (opts: { data: T }) => Promise<R>, data: T) {
+    return handler({ data }).catch((error: unknown) => {
+        throw handleClientError(error);
+    });
 }

@@ -3,10 +3,17 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 import { APPLE_ICON, GOOGLE_PLAY_ICON, SWIFTIE_LOGO, SWIRLE } from '#/lib/images';
-import type { CompanyNavItem } from '#/lib/props';
 import { Button } from '#/components/ui/button';
 import { ToggleThemeButton } from '#/components/shared/theme-button';
 import { Footer } from '#/components/shared/footer';
+
+
+interface CompanyNavItem {
+    to: string
+    label: string
+    exact?: boolean
+    onClick?: () => void
+}
 
 const NAV_ITEMS = [
     { to: '/', label: 'Home', exact: true },
@@ -52,13 +59,12 @@ function Navbar() {
                 </div>
                 <div className="hidden xl:block">
                     <Button asChild>
-                        <Link to="/join">Get Started</Link>
+                        <Link to="/login">Get Started</Link>
                     </Button>
                 </div>
                 <div className="flex items-center gap-2">
                     <ToggleThemeButton />
-                    <div
-                        onClick={() => setMenuOpen(!openMenu)}
+                    <div onClick={() => setMenuOpen(!openMenu)}
                         className="w-8 h-8 bg-(--primary-orange) lg:hidden rounded-full p-2 flex items-center justify-center cursor-pointer"
                     >
                         {openMenu ? <X className="w-4 h-4 text-white" /> : <Menu className="w-4 h-4 text-white" />}
@@ -67,13 +73,13 @@ function Navbar() {
             </div>
 
             {openMenu && (
-                <div className="absolute bg-background dark:bg-background z-50 w-full max-w-sm top-18 flex flex-col gap-4 flex-1 px-8 md:px-16 py-6 lg:hidden">
+                <div className="absolute bg-background z-50 w-full top-18 flex flex-col gap-4 flex-1 px-8 md:px-16 py-6 lg:hidden">
                     {NAV_ITEMS.map((item) => (
                         <NavItem key={item.to} {...item} onClick={() => setMenuOpen(false)} />
                     ))}
                     <div>
                         <Button asChild>
-                            <Link to="/join">Get Started</Link>
+                            <Link to="/login">Get Started</Link>
                         </Button>
                     </div>
                 </div>
@@ -92,7 +98,7 @@ function CTASection() {
                 <div className="sm:flex items-center font-bold text-xl sm:text-2xl md:text-3xl gap-4">
                     <p>Want to schedule a service? </p>
                     <Button asChild className='my-3 text-xl'>
-                        <Link to="/join">Get Started</Link>
+                        <Link to="/login">Get Started</Link>
                     </Button>
                 </div>
                 

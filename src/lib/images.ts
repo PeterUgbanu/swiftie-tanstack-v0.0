@@ -31,3 +31,8 @@ export const REGULAR_USER_IMAGE="/assets/regular-user.svg";
 export const FACEBOOK_ICON="/assets/facebook-icon.svg";
 export const INSTAGRAM_ICON="/assets/instagram-icon.svg";
 export const LINKEDIN_ICON="/assets/linkedin-icon.svg";
+
+export const MARKETING_BROADCAST="/assets/marketing-broadcast.svg";
+export const FORGET_PASSWORD="/assets/forget-password.svg";
+export const PASSWORD_GRAY="/assets/password-gray.svg";
+export const PASSWORD_ORANGE="/assets/password-orange.svg";

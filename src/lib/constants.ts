@@ -1,5 +1,6 @@
 import type { ServiceCategory, ServiceDefinition } from "./types/service";
 
+
 export const SERVICES: ServiceDefinition[] = [
     {
         id: "cleaning",

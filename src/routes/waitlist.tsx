@@ -1,9 +1,9 @@
 import { z } from 'zod/v4';
 import { toast } from 'sonner';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Frown, Search } from 'lucide-react';
 
 import { cn } from '#/lib/utils';
 import { HERO_IMAGE } from '#/lib/images';
@@ -26,58 +26,67 @@ export const Route = createFileRoute('/waitlist')({
 })
 
 function WaitlistPage() {
-    const [step, setStep] = useState<'form' | 'success'>('form');
     const { referrer } = Route.useSearch();
 
+    const [step, setStep] = useState<'form' | 'success'>('form');
     const [nickname, setNickname] = useState('');
     const [email, setEmail] = useState('');
     const [state, setState] = useState('');
     const [country, setCountry] = useState('Nigeria');
-    const [referrerCode, setReferrerCode] = useState( referrer?.toUpperCase() ?? '' );
-    
+    const [referrerCode, setReferrerCode] = useState('');
     const [referralCode, setReferralCode] = useState<string|null>();
     const [error, setError] = useState<string | null>(null);
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState('');
+    const limit = 10;
+
+    useEffect(() => {
+        setReferrerCode(referrer?.toUpperCase() ?? '');
+    }, [referrer]);
+    
 
     const queryClient = useQueryClient();
     const joinMutation = useMutation({
         ...joinWaitlistMutation,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["waitlist", "leaderboard"] })
+        },
+        onError: (error) => {
+            const errorMessage = getErrorMessage(error);
+            toast.error(errorMessage); setError(errorMessage)
         }
     });
     const isLoading = joinMutation.isPending;
 
     const handleFormSubmit = async (e: React.SubmitEvent) => {
-        e.preventDefault();
-        setError(null);
+        e.preventDefault(); setError(null);
         if (!nickname || !email || !state) return;
 
-        try {
-            const result = await joinMutation.mutateAsync({
-                email, nickname, state, country, referrer_code: referrerCode || undefined
-            });
-            setReferralCode(result.referral_code);
-            setStep("success");
-        } catch (error) {
-            const message = getErrorMessage(error)
-            setError(message);
-        }
+        const result = await joinMutation.mutateAsync({
+            email, nickname, state, country, referrer_code: referrerCode || undefined
+        });
+        setReferralCode(result.referral_code); setStep("success");
     };
 
-    const [page, setPage] = useState(1);
-    const [search, setSearch] = useState('');
-    const limit = 10;
+    
     const { data: leaderBoardData } = useQuery(waitlistLeaderboardQuery(page, limit));
     const entries = leaderBoardData?.data ?? [];
     const pagination = leaderBoardData?.pagination ?? { 
-        page: 1, limit, total: 0, totalPages: 0, hasNextPage: false, hasPreviousPage: false 
+        page: 1, 
+        limit, 
+        total: 0, 
+        totalPages: 0, 
+        hasNextPage: false, 
+        hasPreviousPage: false 
     };
     const rankedEntries = entries.map((entry, index: number) => ({
-        ...entry, rank: (pagination.page - 1) * pagination.limit + index + 1
+        ...entry, 
+        rank: (pagination.page - 1) * pagination.limit + index + 1
     }));
-    const filteredLeaderboard = rankedEntries.filter((entry) => 
-        entry.nickname.toLowerCase().includes(search.toLowerCase())
-    );
+
+    const filteredLeaderboard = useMemo(() => {
+        return rankedEntries.filter((e) => e.nickname.toLowerCase().includes(search.toLowerCase()));
+    }, [rankedEntries, search]);
 
     const goToPage = (p: number) => {
         if (p >= 1 && p <= pagination.totalPages) setPage(p);
@@ -105,7 +114,7 @@ function WaitlistPage() {
 
     const handleShare = async () => {
         if (!referralCode) return;
-        const url = new URL('/waitlist', window.location.origin);
+        const url = new URL(`/waitlist?referrer=${referrerCode}`, window.location.origin);
         url.searchParams.set('referrer', referralCode);
 
         try {
@@ -269,6 +278,7 @@ function WaitlistPage() {
                                 placeholder="Search nickname..."
                                 value={search}
                                 className="pl-10"
+                                disabled={rankedEntries.length===0}
                                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                             />
                         </div>
@@ -316,7 +326,15 @@ function WaitlistPage() {
                         </table>
                     </div>
 
-                    {filteredLeaderboard.length === 0 && (
+                    {rankedEntries.length === 0 && (
+                        <div className="p-12 text-center mt-10">
+                            <Frown className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
+                            <p className="font-semibold mb-1">No users in waitlist learderboard</p>
+                            <p className="text-sm text-muted-foreground">Try joining today and stand a chance to win amazing prices</p>
+                        </div>
+                    )}
+
+                    {filteredLeaderboard.length === 0 && rankedEntries.length !== 0 && (
                         <div className="p-12 text-center mt-10">
                             <Search className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
                             <p className="font-semibold mb-1">No users found</p>
@@ -325,10 +343,11 @@ function WaitlistPage() {
                     )}
 
                     {
-                        search !== "" && <p className="text-sm text-muted-foreground mt-4 text-center">
+                        search !== "" && rankedEntries.length !== 0 && (
+                        <p className="text-sm text-muted-foreground mt-4 text-center">
                             {filteredLeaderboard.length} {filteredLeaderboard.length === 1 ? "user" : "users"} found
                         </p>
-                    }
+                    )}
                     
 
                     {pagination.totalPages > 1 && (

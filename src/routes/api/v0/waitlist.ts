@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { waitlistService } from "#/services";
-import type { InsertWaitlist } from "#/schema";
 import { errorStack, successResponse } from "#/lib/api-response";
+import { waitlistService } from "#/services";
+import type { InsertWaitlist } from "#/schema/validators";
 
 export const Route = createFileRoute("/api/v0/waitlist")({
     server: {

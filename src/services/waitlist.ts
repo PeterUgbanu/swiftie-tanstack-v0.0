@@ -2,8 +2,8 @@ import { randomBytes } from "node:crypto";
 import { db } from "#/lib/config";
 import { AppError } from "#/lib/error";
 import { generateReferralCode } from "#/lib/utils";
-import { tokenRepository, waitlistRepository } from "#/repository";
-import type { InsertWaitlist } from "#/schema";
+import { waitlistRepository } from "#/repository";
+import type { InsertWaitlist } from "#/schema/validators";
 
 
 export const waitlistService = {
@@ -16,43 +16,29 @@ export const waitlistService = {
 
             const result = await waitlistRepository.create(tx, {
                 ...data, 
+                verification_token: randomBytes(32).toString("hex"),
                 referral_code: generateReferralCode()
             });
 
-            const token = await tokenRepository.create(tx, {
-                token: randomBytes(32).toString("hex"),
-                purpose: "email-verification",
-                referenceTable: "waitlist",
-                referenceId: result.id,
-                expires_at: new Date(Date.now() + 60 * 60 * 1000),
-            });
-
-            console.log(`CALL: http://localhost:3000/api/v0/waitlist/${token.token}`);
+            console.log(`CALL: http://localhost:3000/api/v0/waitlist/${result.verification_token}`);
             return result;
         });
     },
 
     verify: async function({ token }: { token: string }) {
         return db.transaction(async(tx) => {
-            const result = await tokenRepository.findByToken(tx, token);
-            if (!result) throw AppError.notFound();
-            if (result.purpose !== "email-verification") throw AppError.badRequest("Purpose mistmatch");
-            if (result.expires_at <= new Date()) {
-                throw AppError.badRequest("Expired resources")
-            };
+            const user = await waitlistRepository.findAndUpdateByToken(tx, token, {
+                is_verified: true, verification_token: null
+            });
 
-            const user = await waitlistRepository.findAndUpdateById(tx, result.referenceId, {is_verified: true});
-            if (!user) {
-                throw AppError.notFound();
-            }
+            if (!user) throw AppError.notFound();
             if (user.referrer_code) {
                 const referrer = await waitlistRepository.findByReferralCode(tx, user.referrer_code);
                 if (referrer) {
                     await waitlistRepository.incrementReferralCount(tx, referrer.id);
                 }
             }
-            await tokenRepository.deleteById(tx, result.id);
-            return result;
+            return user;
         })
     },
 

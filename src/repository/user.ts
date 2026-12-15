@@ -1,9 +1,18 @@
 import { eq } from "drizzle-orm";
 import type { DatabaseOrTransaction } from "#/lib/config";
-import { userTable } from "#/schema";
 
 
 export const userRepository = {
+    findByEmail: async function(tx: DatabaseOrTransaction, email: string) {
+        const [user] = await tx
+            .select()
+            .from(userTable)
+            .where(eq(userTable.email, email))
+            .limit(1);
+
+        return user ?? null;
+    },
+
     findById: async function(tx: DatabaseOrTransaction, id: number) {
         const [waitlist] = await tx
             .select({ id: userTable.id })
@@ -12,6 +21,15 @@ export const userRepository = {
             .limit(1);
 
         return waitlist ?? null;
+    },
+
+    create: async function(tx: DatabaseOrTransaction, data: typeof userTable.$inferInsert) {
+        const [result] = await tx
+            .insert(userTable)
+            .values(data)
+            .returning();
+
+        return result;
     },
 
     findAndUpdateById: async function(

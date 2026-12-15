@@ -14,25 +14,15 @@ export const waitlistRepository = {
         return waitlist ?? null;
     },
 
-    findById: async function(tx: DatabaseOrTransaction, id: number) {
-        const [waitlist] = await tx
-            .select({ id: waitlistTable.id })
-            .from(waitlistTable)
-            .where(eq(waitlistTable.id, id))
-            .limit(1);
-
-        return waitlist ?? null;
-    },
-
-    findAndUpdateById: async function(
+    findAndUpdateByToken: async function(
         tx: DatabaseOrTransaction, 
-        id: number, 
+        token: string, 
         data: Partial<typeof waitlistTable.$inferInsert>
     ) {
         const [waitlist] = await tx
             .update(waitlistTable)
             .set(data)
-            .where(eq(waitlistTable.id, id))
+            .where(eq(waitlistTable.verification_token, token))
             .returning();
 
         return waitlist ?? null;

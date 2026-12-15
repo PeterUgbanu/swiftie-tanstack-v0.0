@@ -8,8 +8,22 @@ import {
 import { Button } from '#/components/ui/button';
 import { MarketingShell } from '#/components/shared/marketing-shell';
 import { ScrollUpButton } from '#/components/shared/scrollup-button';
-import type { FAQItemProp, WhySwiftieItemProp } from '#/lib/props';
 
+
+interface FAQItemProp {
+    question: string,
+    answer: string;
+    isOpen: boolean;
+    setIsOpen: () => void;
+}
+
+interface WhySwiftieItemProp {
+    placeTextLeft: boolean;
+    image: string;
+    textTitle: string;
+    textContent: string;
+    borderToUse: string;
+}
 
 function FAQItem(props: FAQItemProp) {
     return (
@@ -93,7 +107,7 @@ function Home() {
                 </p>
                 <div className="xl:hidden mt-5">
                     <Button asChild>
-                        <Link to="/join">Get Started</Link>
+                        <Link to="/login">Get Started</Link>
                     </Button>
                 </div>
                 <div className="mt-6 mb-4">

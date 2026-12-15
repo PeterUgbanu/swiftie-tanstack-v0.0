@@ -2,20 +2,17 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/v4";
 
 import { waitlistService } from "#/services/waitlist";
+import { insertWaitlistSchema } from "#/schema/validators";
+import { safeHandler } from "#/lib/error";
+
 
 export const getWaitlistLeaderboard = createServerFn({ method: "GET" })
     .validator(z.object({
         page: z.number().min(1).optional().default(1),
         limit: z.number().min(1).max(100).optional().default(20),
     }))
-    .handler(async ({ data }) => await waitlistService.getAll(data.page, data.limit));
+    .handler(async ({ data }) => safeHandler(() => waitlistService.getAll(data.page, data.limit)));
 
 export const joinWaitlist = createServerFn({ method: "POST" })
-    .validator(z.object({
-        email: z.email(),
-        nickname: z.string().min(1).max(255),
-        state: z.string().min(1).max(255),
-        country: z.string().min(1).max(255),
-        referrer_code: z.string().length(8).optional(),
-    }))
-    .handler(async ({ data }) =>  await waitlistService.create(data));
+    .validator(insertWaitlistSchema)
+    .handler(async({ data }) =>  safeHandler(() => waitlistService.create(data)));

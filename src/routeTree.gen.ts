@@ -10,17 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
+import { Route as ProtectedCustomerRouteRouteImport } from './routes/_protected/customer/route'
 import { Route as ApiV0WaitlistRouteImport } from './routes/api/v0/waitlist'
+import { Route as ApiV0AuthSplatRouteImport } from './routes/api/v0/auth.$'
 import { Route as ApiV0WaitlistTokenRouteImport } from './routes/api/v0/waitlist.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProtectedRoute = ProtectedRouteImport.update({
+  id: '/_protected',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -33,9 +44,29 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JoinRoute = JoinRouteImport.update({
   id: '/join',
   path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -48,9 +79,19 @@ const WaitlistRoute = WaitlistRouteImport.update({
   path: '/waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProtectedCustomerRouteRoute = ProtectedCustomerRouteRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 const ApiV0WaitlistRoute = ApiV0WaitlistRouteImport.update({
   id: '/api/v0/waitlist',
   path: '/api/v0/waitlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV0AuthSplatRoute = ApiV0AuthSplatRouteImport.update({
+  id: '/api/v0/auth/$',
+  path: '/api/v0/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV0WaitlistTokenRoute = ApiV0WaitlistTokenRouteImport.update({
@@ -63,31 +104,50 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
+  '/customer': typeof ProtectedCustomerRouteRoute
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
+  '/customer': typeof ProtectedCustomerRouteRoute
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_protected': typeof ProtectedRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
+  '/_protected/customer': typeof ProtectedCustomerRouteRoute
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
 export interface FileRouteTypes {
@@ -96,41 +156,66 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/forgot-password'
     | '/join'
+    | '/login'
+    | '/register'
+    | '/reset-password'
     | '/services'
     | '/waitlist'
+    | '/customer'
     | '/api/v0/waitlist'
+    | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
+    | '/forgot-password'
     | '/join'
+    | '/login'
+    | '/register'
+    | '/reset-password'
     | '/services'
     | '/waitlist'
+    | '/customer'
     | '/api/v0/waitlist'
+    | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   id:
     | '__root__'
     | '/'
+    | '/_protected'
     | '/about'
     | '/contact'
+    | '/forgot-password'
     | '/join'
+    | '/login'
+    | '/register'
+    | '/reset-password'
     | '/services'
     | '/waitlist'
+    | '/_protected/customer'
     | '/api/v0/waitlist'
+    | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProtectedRoute: typeof ProtectedRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   JoinRoute: typeof JoinRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
   WaitlistRoute: typeof WaitlistRoute
   ApiV0WaitlistRoute: typeof ApiV0WaitlistRouteWithChildren
+  ApiV0AuthSplatRoute: typeof ApiV0AuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +225,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_protected': {
+      id: '/_protected'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -156,11 +248,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/join': {
       id: '/join'
       path: '/join'
       fullPath: '/join'
       preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -177,11 +297,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_protected/customer': {
+      id: '/_protected/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof ProtectedCustomerRouteRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/api/v0/waitlist': {
       id: '/api/v0/waitlist'
       path: '/api/v0/waitlist'
       fullPath: '/api/v0/waitlist'
       preLoaderRoute: typeof ApiV0WaitlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v0/auth/$': {
+      id: '/api/v0/auth/$'
+      path: '/api/v0/auth/$'
+      fullPath: '/api/v0/auth/$'
+      preLoaderRoute: typeof ApiV0AuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v0/waitlist/$token': {
@@ -193,6 +327,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ProtectedRouteChildren {
+  ProtectedCustomerRouteRoute: typeof ProtectedCustomerRouteRoute
+}
+
+const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedCustomerRouteRoute: ProtectedCustomerRouteRoute,
+}
+
+const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
+  ProtectedRouteChildren,
+)
 
 interface ApiV0WaitlistRouteChildren {
   ApiV0WaitlistTokenRoute: typeof ApiV0WaitlistTokenRoute
@@ -208,12 +354,18 @@ const ApiV0WaitlistRouteWithChildren = ApiV0WaitlistRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProtectedRoute: ProtectedRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   JoinRoute: JoinRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
   WaitlistRoute: WaitlistRoute,
   ApiV0WaitlistRoute: ApiV0WaitlistRouteWithChildren,
+  ApiV0AuthSplatRoute: ApiV0AuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

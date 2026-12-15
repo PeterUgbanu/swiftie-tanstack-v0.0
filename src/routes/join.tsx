@@ -4,8 +4,16 @@ import {
     FILLED_PURPLE_DOT_GRID, FILLED_YELLOW_DOT_GRID
 } from '#/lib/images';
 import { Button } from '#/components/ui/button';
-import type { SwiftieServiceComponentProp } from '#/lib/props';
 import { MarketingShell } from '#/components/shared/marketing-shell';
+
+
+interface SwiftieServiceComponentProp {
+    userType: "artisan" | "user";
+    textContent: string;
+    buttonText: string;
+    image: string;
+    textToRight?: boolean;
+}
 
 function SwiftieServiceComponent(props: SwiftieServiceComponentProp) {
     return (
