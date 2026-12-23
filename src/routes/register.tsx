@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useForm } from "@tanstack/react-form";
 import { Suspense, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { Loader2, User, Wrench } from "lucide-react";
 
-import { getErrorMessage } from "#/lib/error";
 import { useRegister } from "#/mutations";
+import { getErrorMessage } from "#/lib/error";
+import { useRedirectByRole } from "#/lib/utils";
 import { createUserSchema, type CreateUser } from "#/schema/validators";
 import { AuthMobileImage, AuthShell } from "#/components/shared/auth-shell";
+import { SocialAuthButton } from "#/components/shared/social-auth-button";
 import { FieldInfo } from "#/components/shared/field-info";
 import { Skeleton } from "#/components/ui/skeleton";
 import { Label } from "#/components/ui/label";
@@ -15,6 +17,7 @@ import { Input } from "#/components/ui/input";
 import { PasswordInput } from "#/components/ui/password";
 import { Checkbox } from "#/components/ui/checkbox";
 import { Button } from "#/components/ui/button";
+import { Separator } from "#/components/ui/separator";
 
 export const Route = createFileRoute("/register")({
     component: RegisterPage,
@@ -24,11 +27,9 @@ function RegisterPage() {
     const [terms, setTerms] = useState(false);
     const [error, setError] = useState("");
 
+    const redirectByRole = useRedirectByRole();
     const register = useRegister();
-    const defaultValues: CreateUser = {
-        fullname: "", username: "", email: "", phone: "", 
-        password: "", confirmPassword: "", role: "customer"
-    };
+    const defaultValues: CreateUser = { fullname: "", username: "", email: "", phone: "", password: "", confirmPassword: "" };
     const form = useForm({
         defaultValues,
         validators: { onChange: createUserSchema },
@@ -38,9 +39,9 @@ function RegisterPage() {
                 setError("Please agree to the Terms of Use and Privacy Policy"); return;
             }
             try {
-                await register.mutateAsync(value);
+                const result = await register.mutateAsync(value);
                 toast.success("Account created successfully");
-                // TODO: navigate to main page
+                await redirectByRole(result.user.role as string);
             } catch (err: unknown) {
                 setError(getErrorMessage(err));
             }
@@ -60,31 +61,20 @@ function RegisterPage() {
                 <AuthMobileImage image="broadcast" />
                 <h1 className="text-center font-semibold text-2xl mb-6 lg:mb-8">Welcome to Swiftie</h1>
 
+                <div className="flex items-center gap-4 my-4">
+                    <SocialAuthButton socialType="google" className="rounded-xl px-12 py-6 flex-1" />
+                    <SocialAuthButton socialType="apple" className="rounded-xl px-12 py-6 flex-1" />
+                </div>
+
+                <div className="flex items-center">
+                    <Separator className="flex-1" />
+                    <p className="mx-3 text-muted-foreground">or</p>
+                    <Separator className="flex-1" />
+                </div>
+                
                 <form className="space-y-4"
                     onSubmit={e => { e.preventDefault(); e.stopPropagation(); form.handleSubmit(); }}      
                 >
-                    <form.Field name="role">
-                        {(field) => (
-                            <div className="grid grid-cols-2 gap-3 mb-6">
-                                <button type="button" onClick={() => field.handleChange("customer")}
-                                    className={`p-4 border-2 rounded-lg flex flex-col items-center gap-2 transition-colors
-                                    ${field.state.value === "customer" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
-                                >
-                                    <User className="h-6 w-6 text-primary" />
-                                    <span className="font-medium text-sm">I need services</span>
-                                </button>
-
-                                <button type="button" onClick={() => field.handleChange("artisan")}
-                                    className={`p-4 border-2 rounded-lg flex flex-col items-center gap-2 transition-colors
-                                    ${field.state.value === "artisan" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
-                                >
-                                    <Wrench className="h-6 w-6 text-primary" />
-                                    <span className="font-medium text-sm">I offer services</span>
-                                </button>
-                            </div>
-                        )}
-                    </form.Field>
-
                     <div className="sm:flex gap-5 w-full sm:w-auto">
                         <form.Field name="fullname">
                             {field => (
@@ -165,7 +155,7 @@ function RegisterPage() {
                             )}
                         </form.Field>
                     </div>
-                    
+                
                     <div className="flex items-start gap-3">
                         <Checkbox id="terms" checked={terms} onCheckedChange={(v) => setTerms(v === true)}/>
                         <label htmlFor="terms" className="text-xs sm:text-sm leading-snug">
@@ -177,7 +167,7 @@ function RegisterPage() {
                     </div>
                     
                     {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
-                    <Button type="submit" disabled={isLoading} className="w-full py-3 font-semibold sm:text-lg">
+                    <Button type="submit" disabled={isLoading} className="w-full py-6 font-semibold sm:text-lg">
                         {isLoading ? (
                             <>
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -187,7 +177,7 @@ function RegisterPage() {
                         }
                     </Button>
                 </form>
-
+                
                 <p className="mt-6 text-center font-semibold">
                     Already have an account?{" "}
                     <Link to="/login" className="text-primary hover:underline">Login</Link>

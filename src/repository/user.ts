@@ -1,48 +1,35 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import type { DatabaseOrTransaction } from "#/lib/config";
-
+import { user } from "#/schema";
 
 export const userRepository = {
-    findByEmail: async function(tx: DatabaseOrTransaction, email: string) {
-        const [user] = await tx
-            .select()
-            .from(userTable)
-            .where(eq(userTable.email, email))
-            .limit(1);
-
-        return user ?? null;
-    },
-
-    findById: async function(tx: DatabaseOrTransaction, id: number) {
-        const [waitlist] = await tx
-            .select({ id: userTable.id })
-            .from(userTable)
-            .where(eq(userTable.id, id))
-            .limit(1);
-
-        return waitlist ?? null;
-    },
-
-    create: async function(tx: DatabaseOrTransaction, data: typeof userTable.$inferInsert) {
+    findById: async function(tx: DatabaseOrTransaction, id: string) {
         const [result] = await tx
-            .insert(userTable)
-            .values(data)
-            .returning();
+            .select()
+            .from(user)
+            .where(eq(user.id, id))
+            .limit(1);
 
-        return result;
+        return result ?? null;
     },
 
-    findAndUpdateById: async function(
-        tx: DatabaseOrTransaction, 
-        id: number, 
-        data: Partial<typeof userTable.$inferInsert>
-    ) {
-        const [waitlist] = await tx
-            .update(userTable)
+    findAndUpdateById: async function(tx: DatabaseOrTransaction, id: string, data: Partial<typeof user.$inferInsert>) {
+        const [result] = await tx
+            .update(user)
             .set(data)
-            .where(eq(userTable.id, id))
+            .where(eq(user.id, id))
             .returning();
 
-        return waitlist ?? null;
+        return result ?? null;
+    },
+
+    setRole: async function(tx: DatabaseOrTransaction, id: string, role: "customer" | "artisan") {
+        const [result] = await tx
+            .update(user)
+            .set({ role })
+            .where(and(eq(user.id, id), isNull(user.role)))
+            .returning();
+
+        return result ?? null;
     },
 }

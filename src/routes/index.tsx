@@ -94,7 +94,7 @@ function Home() {
 
     return (
         <MarketingShell>
-            <section className="flex flex-col lg:flex-row items-center justify-center gap-8 px-6 md:px-20 py-12">
+            <section className="flex flex-col lg:flex-row items-center justify-center gap-8 px-6 md:px-20">
                 <div className="flex-1 max-w-2xl">
                 <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight">
                     The <span className="purple-text-gradient">Quickest </span> way to get nearby

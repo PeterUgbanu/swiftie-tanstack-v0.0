@@ -20,8 +20,24 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
+import { Route as ProtectedArtisanRouteRouteImport } from './routes/_protected/artisan/route'
 import { Route as ProtectedCustomerRouteRouteImport } from './routes/_protected/customer/route'
+import { Route as ProtectedOnboardingRouteImport } from './routes/_protected/onboarding'
+import { Route as ProtectedArtisanIndexRouteImport } from './routes/_protected/artisan/index'
+import { Route as ProtectedArtisanEarningsRouteImport } from './routes/_protected/artisan/earnings'
+import { Route as ProtectedArtisanInboxRouteImport } from './routes/_protected/artisan/inbox'
+import { Route as ProtectedArtisanNotificationsRouteImport } from './routes/_protected/artisan/notifications'
+import { Route as ProtectedArtisanPortfolioRouteImport } from './routes/_protected/artisan/portfolio'
+import { Route as ProtectedArtisanProfileRouteImport } from './routes/_protected/artisan/profile'
+import { Route as ProtectedArtisanRequestsRouteImport } from './routes/_protected/artisan/requests'
+import { Route as ProtectedArtisanServicesRouteImport } from './routes/_protected/artisan/services'
+import { Route as ProtectedCustomerIndexRouteImport } from './routes/_protected/customer/index'
+import { Route as ProtectedCustomerInboxRouteImport } from './routes/_protected/customer/inbox'
+import { Route as ProtectedCustomerNotificationsRouteImport } from './routes/_protected/customer/notifications'
+import { Route as ProtectedCustomerProfileRouteImport } from './routes/_protected/customer/profile'
+import { Route as ProtectedCustomerRequestsRouteImport } from './routes/_protected/customer/requests'
 import { Route as ApiV0WaitlistRouteImport } from './routes/api/v0/waitlist'
+import { Route as ProtectedCustomerRequestsNewRouteImport } from './routes/_protected/customer/requests.new'
 import { Route as ApiV0AuthSplatRouteImport } from './routes/api/v0/auth.$'
 import { Route as ApiV0WaitlistTokenRouteImport } from './routes/api/v0/waitlist.$token'
 
@@ -79,16 +95,105 @@ const WaitlistRoute = WaitlistRouteImport.update({
   path: '/waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProtectedArtisanRouteRoute = ProtectedArtisanRouteRouteImport.update({
+  id: '/artisan',
+  path: '/artisan',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 const ProtectedCustomerRouteRoute = ProtectedCustomerRouteRouteImport.update({
   id: '/customer',
   path: '/customer',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedOnboardingRoute = ProtectedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedArtisanIndexRoute = ProtectedArtisanIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProtectedArtisanRouteRoute,
+} as any)
+const ProtectedArtisanEarningsRoute =
+  ProtectedArtisanEarningsRouteImport.update({
+    id: '/earnings',
+    path: '/earnings',
+    getParentRoute: () => ProtectedArtisanRouteRoute,
+  } as any)
+const ProtectedArtisanInboxRoute = ProtectedArtisanInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => ProtectedArtisanRouteRoute,
+} as any)
+const ProtectedArtisanNotificationsRoute =
+  ProtectedArtisanNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => ProtectedArtisanRouteRoute,
+  } as any)
+const ProtectedArtisanPortfolioRoute =
+  ProtectedArtisanPortfolioRouteImport.update({
+    id: '/portfolio',
+    path: '/portfolio',
+    getParentRoute: () => ProtectedArtisanRouteRoute,
+  } as any)
+const ProtectedArtisanProfileRoute = ProtectedArtisanProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ProtectedArtisanRouteRoute,
+} as any)
+const ProtectedArtisanRequestsRoute =
+  ProtectedArtisanRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => ProtectedArtisanRouteRoute,
+  } as any)
+const ProtectedArtisanServicesRoute =
+  ProtectedArtisanServicesRouteImport.update({
+    id: '/services',
+    path: '/services',
+    getParentRoute: () => ProtectedArtisanRouteRoute,
+  } as any)
+const ProtectedCustomerIndexRoute = ProtectedCustomerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProtectedCustomerRouteRoute,
+} as any)
+const ProtectedCustomerInboxRoute = ProtectedCustomerInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => ProtectedCustomerRouteRoute,
+} as any)
+const ProtectedCustomerNotificationsRoute =
+  ProtectedCustomerNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => ProtectedCustomerRouteRoute,
+  } as any)
+const ProtectedCustomerProfileRoute =
+  ProtectedCustomerProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => ProtectedCustomerRouteRoute,
+  } as any)
+const ProtectedCustomerRequestsRoute =
+  ProtectedCustomerRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => ProtectedCustomerRouteRoute,
+  } as any)
 const ApiV0WaitlistRoute = ApiV0WaitlistRouteImport.update({
   id: '/api/v0/waitlist',
   path: '/api/v0/waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProtectedCustomerRequestsNewRoute =
+  ProtectedCustomerRequestsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => ProtectedCustomerRequestsRoute,
+  } as any)
 const ApiV0AuthSplatRoute = ApiV0AuthSplatRouteImport.update({
   id: '/api/v0/auth/$',
   path: '/api/v0/auth/$',
@@ -111,8 +216,24 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/customer': typeof ProtectedCustomerRouteRoute
+  '/artisan': typeof ProtectedArtisanRouteRouteWithChildren
+  '/customer': typeof ProtectedCustomerRouteRouteWithChildren
+  '/onboarding': typeof ProtectedOnboardingRoute
+  '/artisan/earnings': typeof ProtectedArtisanEarningsRoute
+  '/artisan/inbox': typeof ProtectedArtisanInboxRoute
+  '/artisan/notifications': typeof ProtectedArtisanNotificationsRoute
+  '/artisan/portfolio': typeof ProtectedArtisanPortfolioRoute
+  '/artisan/profile': typeof ProtectedArtisanProfileRoute
+  '/artisan/requests': typeof ProtectedArtisanRequestsRoute
+  '/artisan/services': typeof ProtectedArtisanServicesRoute
+  '/customer/inbox': typeof ProtectedCustomerInboxRoute
+  '/customer/notifications': typeof ProtectedCustomerNotificationsRoute
+  '/customer/profile': typeof ProtectedCustomerProfileRoute
+  '/customer/requests': typeof ProtectedCustomerRequestsRouteWithChildren
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/artisan/': typeof ProtectedArtisanIndexRoute
+  '/customer/': typeof ProtectedCustomerIndexRoute
+  '/customer/requests/new': typeof ProtectedCustomerRequestsNewRoute
   '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
@@ -127,8 +248,22 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/customer': typeof ProtectedCustomerRouteRoute
+  '/onboarding': typeof ProtectedOnboardingRoute
+  '/artisan/earnings': typeof ProtectedArtisanEarningsRoute
+  '/artisan/inbox': typeof ProtectedArtisanInboxRoute
+  '/artisan/notifications': typeof ProtectedArtisanNotificationsRoute
+  '/artisan/portfolio': typeof ProtectedArtisanPortfolioRoute
+  '/artisan/profile': typeof ProtectedArtisanProfileRoute
+  '/artisan/requests': typeof ProtectedArtisanRequestsRoute
+  '/artisan/services': typeof ProtectedArtisanServicesRoute
+  '/customer/inbox': typeof ProtectedCustomerInboxRoute
+  '/customer/notifications': typeof ProtectedCustomerNotificationsRoute
+  '/customer/profile': typeof ProtectedCustomerProfileRoute
+  '/customer/requests': typeof ProtectedCustomerRequestsRouteWithChildren
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/artisan': typeof ProtectedArtisanIndexRoute
+  '/customer': typeof ProtectedCustomerIndexRoute
+  '/customer/requests/new': typeof ProtectedCustomerRequestsNewRoute
   '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
@@ -145,8 +280,24 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/waitlist': typeof WaitlistRoute
-  '/_protected/customer': typeof ProtectedCustomerRouteRoute
+  '/_protected/artisan': typeof ProtectedArtisanRouteRouteWithChildren
+  '/_protected/customer': typeof ProtectedCustomerRouteRouteWithChildren
+  '/_protected/onboarding': typeof ProtectedOnboardingRoute
+  '/_protected/artisan/earnings': typeof ProtectedArtisanEarningsRoute
+  '/_protected/artisan/inbox': typeof ProtectedArtisanInboxRoute
+  '/_protected/artisan/notifications': typeof ProtectedArtisanNotificationsRoute
+  '/_protected/artisan/portfolio': typeof ProtectedArtisanPortfolioRoute
+  '/_protected/artisan/profile': typeof ProtectedArtisanProfileRoute
+  '/_protected/artisan/requests': typeof ProtectedArtisanRequestsRoute
+  '/_protected/artisan/services': typeof ProtectedArtisanServicesRoute
+  '/_protected/customer/inbox': typeof ProtectedCustomerInboxRoute
+  '/_protected/customer/notifications': typeof ProtectedCustomerNotificationsRoute
+  '/_protected/customer/profile': typeof ProtectedCustomerProfileRoute
+  '/_protected/customer/requests': typeof ProtectedCustomerRequestsRouteWithChildren
   '/api/v0/waitlist': typeof ApiV0WaitlistRouteWithChildren
+  '/_protected/artisan/': typeof ProtectedArtisanIndexRoute
+  '/_protected/customer/': typeof ProtectedCustomerIndexRoute
+  '/_protected/customer/requests/new': typeof ProtectedCustomerRequestsNewRoute
   '/api/v0/auth/$': typeof ApiV0AuthSplatRoute
   '/api/v0/waitlist/$token': typeof ApiV0WaitlistTokenRoute
 }
@@ -163,8 +314,24 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/waitlist'
+    | '/artisan'
     | '/customer'
+    | '/onboarding'
+    | '/artisan/earnings'
+    | '/artisan/inbox'
+    | '/artisan/notifications'
+    | '/artisan/portfolio'
+    | '/artisan/profile'
+    | '/artisan/requests'
+    | '/artisan/services'
+    | '/customer/inbox'
+    | '/customer/notifications'
+    | '/customer/profile'
+    | '/customer/requests'
     | '/api/v0/waitlist'
+    | '/artisan/'
+    | '/customer/'
+    | '/customer/requests/new'
     | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   fileRoutesByTo: FileRoutesByTo
@@ -179,8 +346,22 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/waitlist'
-    | '/customer'
+    | '/onboarding'
+    | '/artisan/earnings'
+    | '/artisan/inbox'
+    | '/artisan/notifications'
+    | '/artisan/portfolio'
+    | '/artisan/profile'
+    | '/artisan/requests'
+    | '/artisan/services'
+    | '/customer/inbox'
+    | '/customer/notifications'
+    | '/customer/profile'
+    | '/customer/requests'
     | '/api/v0/waitlist'
+    | '/artisan'
+    | '/customer'
+    | '/customer/requests/new'
     | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   id:
@@ -196,8 +377,24 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/waitlist'
+    | '/_protected/artisan'
     | '/_protected/customer'
+    | '/_protected/onboarding'
+    | '/_protected/artisan/earnings'
+    | '/_protected/artisan/inbox'
+    | '/_protected/artisan/notifications'
+    | '/_protected/artisan/portfolio'
+    | '/_protected/artisan/profile'
+    | '/_protected/artisan/requests'
+    | '/_protected/artisan/services'
+    | '/_protected/customer/inbox'
+    | '/_protected/customer/notifications'
+    | '/_protected/customer/profile'
+    | '/_protected/customer/requests'
     | '/api/v0/waitlist'
+    | '/_protected/artisan/'
+    | '/_protected/customer/'
+    | '/_protected/customer/requests/new'
     | '/api/v0/auth/$'
     | '/api/v0/waitlist/$token'
   fileRoutesById: FileRoutesById
@@ -297,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_protected/artisan': {
+      id: '/_protected/artisan'
+      path: '/artisan'
+      fullPath: '/artisan'
+      preLoaderRoute: typeof ProtectedArtisanRouteRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/customer': {
       id: '/_protected/customer'
       path: '/customer'
@@ -304,12 +508,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCustomerRouteRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/onboarding': {
+      id: '/_protected/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof ProtectedOnboardingRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/artisan/': {
+      id: '/_protected/artisan/'
+      path: '/'
+      fullPath: '/artisan/'
+      preLoaderRoute: typeof ProtectedArtisanIndexRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/earnings': {
+      id: '/_protected/artisan/earnings'
+      path: '/earnings'
+      fullPath: '/artisan/earnings'
+      preLoaderRoute: typeof ProtectedArtisanEarningsRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/inbox': {
+      id: '/_protected/artisan/inbox'
+      path: '/inbox'
+      fullPath: '/artisan/inbox'
+      preLoaderRoute: typeof ProtectedArtisanInboxRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/notifications': {
+      id: '/_protected/artisan/notifications'
+      path: '/notifications'
+      fullPath: '/artisan/notifications'
+      preLoaderRoute: typeof ProtectedArtisanNotificationsRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/portfolio': {
+      id: '/_protected/artisan/portfolio'
+      path: '/portfolio'
+      fullPath: '/artisan/portfolio'
+      preLoaderRoute: typeof ProtectedArtisanPortfolioRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/profile': {
+      id: '/_protected/artisan/profile'
+      path: '/profile'
+      fullPath: '/artisan/profile'
+      preLoaderRoute: typeof ProtectedArtisanProfileRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/requests': {
+      id: '/_protected/artisan/requests'
+      path: '/requests'
+      fullPath: '/artisan/requests'
+      preLoaderRoute: typeof ProtectedArtisanRequestsRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/artisan/services': {
+      id: '/_protected/artisan/services'
+      path: '/services'
+      fullPath: '/artisan/services'
+      preLoaderRoute: typeof ProtectedArtisanServicesRouteImport
+      parentRoute: typeof ProtectedArtisanRouteRoute
+    }
+    '/_protected/customer/': {
+      id: '/_protected/customer/'
+      path: '/'
+      fullPath: '/customer/'
+      preLoaderRoute: typeof ProtectedCustomerIndexRouteImport
+      parentRoute: typeof ProtectedCustomerRouteRoute
+    }
+    '/_protected/customer/inbox': {
+      id: '/_protected/customer/inbox'
+      path: '/inbox'
+      fullPath: '/customer/inbox'
+      preLoaderRoute: typeof ProtectedCustomerInboxRouteImport
+      parentRoute: typeof ProtectedCustomerRouteRoute
+    }
+    '/_protected/customer/notifications': {
+      id: '/_protected/customer/notifications'
+      path: '/notifications'
+      fullPath: '/customer/notifications'
+      preLoaderRoute: typeof ProtectedCustomerNotificationsRouteImport
+      parentRoute: typeof ProtectedCustomerRouteRoute
+    }
+    '/_protected/customer/profile': {
+      id: '/_protected/customer/profile'
+      path: '/profile'
+      fullPath: '/customer/profile'
+      preLoaderRoute: typeof ProtectedCustomerProfileRouteImport
+      parentRoute: typeof ProtectedCustomerRouteRoute
+    }
+    '/_protected/customer/requests': {
+      id: '/_protected/customer/requests'
+      path: '/requests'
+      fullPath: '/customer/requests'
+      preLoaderRoute: typeof ProtectedCustomerRequestsRouteImport
+      parentRoute: typeof ProtectedCustomerRouteRoute
+    }
     '/api/v0/waitlist': {
       id: '/api/v0/waitlist'
       path: '/api/v0/waitlist'
       fullPath: '/api/v0/waitlist'
       preLoaderRoute: typeof ApiV0WaitlistRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_protected/customer/requests/new': {
+      id: '/_protected/customer/requests/new'
+      path: '/new'
+      fullPath: '/customer/requests/new'
+      preLoaderRoute: typeof ProtectedCustomerRequestsNewRouteImport
+      parentRoute: typeof ProtectedCustomerRequestsRoute
     }
     '/api/v0/auth/$': {
       id: '/api/v0/auth/$'
@@ -328,12 +637,79 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ProtectedArtisanRouteRouteChildren {
+  ProtectedArtisanEarningsRoute: typeof ProtectedArtisanEarningsRoute
+  ProtectedArtisanInboxRoute: typeof ProtectedArtisanInboxRoute
+  ProtectedArtisanNotificationsRoute: typeof ProtectedArtisanNotificationsRoute
+  ProtectedArtisanPortfolioRoute: typeof ProtectedArtisanPortfolioRoute
+  ProtectedArtisanProfileRoute: typeof ProtectedArtisanProfileRoute
+  ProtectedArtisanRequestsRoute: typeof ProtectedArtisanRequestsRoute
+  ProtectedArtisanServicesRoute: typeof ProtectedArtisanServicesRoute
+  ProtectedArtisanIndexRoute: typeof ProtectedArtisanIndexRoute
+}
+
+const ProtectedArtisanRouteRouteChildren: ProtectedArtisanRouteRouteChildren = {
+  ProtectedArtisanEarningsRoute: ProtectedArtisanEarningsRoute,
+  ProtectedArtisanInboxRoute: ProtectedArtisanInboxRoute,
+  ProtectedArtisanNotificationsRoute: ProtectedArtisanNotificationsRoute,
+  ProtectedArtisanPortfolioRoute: ProtectedArtisanPortfolioRoute,
+  ProtectedArtisanProfileRoute: ProtectedArtisanProfileRoute,
+  ProtectedArtisanRequestsRoute: ProtectedArtisanRequestsRoute,
+  ProtectedArtisanServicesRoute: ProtectedArtisanServicesRoute,
+  ProtectedArtisanIndexRoute: ProtectedArtisanIndexRoute,
+}
+
+const ProtectedArtisanRouteRouteWithChildren =
+  ProtectedArtisanRouteRoute._addFileChildren(
+    ProtectedArtisanRouteRouteChildren,
+  )
+
+interface ProtectedCustomerRequestsRouteChildren {
+  ProtectedCustomerRequestsNewRoute: typeof ProtectedCustomerRequestsNewRoute
+}
+
+const ProtectedCustomerRequestsRouteChildren: ProtectedCustomerRequestsRouteChildren =
+  {
+    ProtectedCustomerRequestsNewRoute: ProtectedCustomerRequestsNewRoute,
+  }
+
+const ProtectedCustomerRequestsRouteWithChildren =
+  ProtectedCustomerRequestsRoute._addFileChildren(
+    ProtectedCustomerRequestsRouteChildren,
+  )
+
+interface ProtectedCustomerRouteRouteChildren {
+  ProtectedCustomerInboxRoute: typeof ProtectedCustomerInboxRoute
+  ProtectedCustomerNotificationsRoute: typeof ProtectedCustomerNotificationsRoute
+  ProtectedCustomerProfileRoute: typeof ProtectedCustomerProfileRoute
+  ProtectedCustomerRequestsRoute: typeof ProtectedCustomerRequestsRouteWithChildren
+  ProtectedCustomerIndexRoute: typeof ProtectedCustomerIndexRoute
+}
+
+const ProtectedCustomerRouteRouteChildren: ProtectedCustomerRouteRouteChildren =
+  {
+    ProtectedCustomerInboxRoute: ProtectedCustomerInboxRoute,
+    ProtectedCustomerNotificationsRoute: ProtectedCustomerNotificationsRoute,
+    ProtectedCustomerProfileRoute: ProtectedCustomerProfileRoute,
+    ProtectedCustomerRequestsRoute: ProtectedCustomerRequestsRouteWithChildren,
+    ProtectedCustomerIndexRoute: ProtectedCustomerIndexRoute,
+  }
+
+const ProtectedCustomerRouteRouteWithChildren =
+  ProtectedCustomerRouteRoute._addFileChildren(
+    ProtectedCustomerRouteRouteChildren,
+  )
+
 interface ProtectedRouteChildren {
-  ProtectedCustomerRouteRoute: typeof ProtectedCustomerRouteRoute
+  ProtectedArtisanRouteRoute: typeof ProtectedArtisanRouteRouteWithChildren
+  ProtectedCustomerRouteRoute: typeof ProtectedCustomerRouteRouteWithChildren
+  ProtectedOnboardingRoute: typeof ProtectedOnboardingRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
-  ProtectedCustomerRouteRoute: ProtectedCustomerRouteRoute,
+  ProtectedArtisanRouteRoute: ProtectedArtisanRouteRouteWithChildren,
+  ProtectedCustomerRouteRoute: ProtectedCustomerRouteRouteWithChildren,
+  ProtectedOnboardingRoute: ProtectedOnboardingRoute,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(

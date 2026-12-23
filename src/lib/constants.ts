@@ -1,4 +1,5 @@
-import type { ServiceCategory, ServiceDefinition } from "./types/service";
+import { CLEANING_IMAGE, LAUNDRY_IMAGE, PAINTING_IMAGE, PLUMBING_IMAGE, REPAIRS_IMAGE, SATELLITE_IMAGE } from "./images";
+import type { ServiceCategory, ServiceDefinition } from "./types";
 
 
 export const SERVICES: ServiceDefinition[] = [
@@ -6,7 +7,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "cleaning",
         name: "Cleaning",
         description: "Home and office cleaning services",
-        icon: "/assets/cleaning.svg",
+        icon: CLEANING_IMAGE,
         parameters: [
             { id: "rooms", name: "rooms", label: "Number of rooms", type: "number", unit: "rooms", required: true },
             { id: "bathrooms", name: "bathrooms", label: "Number of bathrooms", type: "number", unit: "bathrooms", required: true },
@@ -29,7 +30,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "laundry",
         name: "Laundry",
         description: "Laundry and dry cleaning services",
-        icon: "/assets/laundry.svg",
+        icon: LAUNDRY_IMAGE,
         parameters: [
             { id: "shirts", name: "shirts", label: "Shirts", type: "number", unit: "items", required: true },
             { id: "trousers", name: "trousers", label: "Trousers", type: "number", unit: "items", required: true },
@@ -53,7 +54,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "repair",
         name: "Repairs",
         description: "AC installation, cleaning, and repair services",
-        icon: "/assets/repairs.svg",
+        icon: REPAIRS_IMAGE,
         parameters: [
             { id: "units", name: "units", label: "Number of AC units", type: "number", unit: "units", required: true },
             { id: "type", name: "type", label: "AC type", type: "select", options: ["Split", "Window", "Standing"], required: true },
@@ -68,7 +69,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "painting",
         name: "Painting",
         description: "Interior and exterior painting services",
-        icon: "/assets/painting.svg",
+        icon: PAINTING_IMAGE,
         parameters: [
             { id: "rooms", name: "rooms", label: "Number of rooms", type: "number", unit: "rooms", required: true },
             { id: "type", name: "type", label: "Type", type: "select", options: ["Interior", "Exterior"], required: true },
@@ -84,7 +85,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "plumbing",
         name: "Plumbing",
         description: "Plumbing installation and repair services",
-        icon: "/assets/plumbing.svg",
+        icon: PLUMBING_IMAGE,
         parameters: [
             { id: "taps", name: "taps", label: "Number of taps", type: "number", unit: "taps", required: true },
             { id: "toilets", name: "toilets", label: "Toilets", type: "number", unit: "toilets", required: true },
@@ -101,7 +102,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "electrical",
         name: "Electrical",
         description: "Electrical installation and repair services",
-        icon: "/assets/repairs.svg",
+        icon: REPAIRS_IMAGE,
         parameters: [
             { id: "lightPoints", name: "lightPoints", label: "Light points", type: "number", unit: "points", required: true },
             { id: "switches", name: "switches", label: "Switches", type: "number", unit: "switches", required: true },
@@ -117,7 +118,7 @@ export const SERVICES: ServiceDefinition[] = [
         id: "satellite",
         name: "Satellite TV",
         description: "Satellite TV installation and maintenance",
-        icon: "/assets/satellite.svg",
+        icon: SATELLITE_IMAGE,
         parameters: [
             { id: "units", name: "units", label: "Number of installations", type: "number", unit: "units", required: true },
             { id: "serviceType", name: "serviceType", label: "Service type", type: "select", options: ["Installation", "Maintenance", "Repair"], required: true },
@@ -146,3 +147,22 @@ export const NIGERIAN_STATES = [
 ];
 
 export const CURRENCY = "₦";
+
+export const PROMOTIONS = [
+    { 
+        id: "PROMO-1", title: "30%", subtitle: "Today's Special!", description: "Get discount for every order, only valid for today",
+        gradient: "bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600", linkTo: "/customer/requests/new?service=cleaning", image: CLEANING_IMAGE,
+    },
+    {
+        id: "PROMO-2", title: "25%", subtitle: "Friday Special!", description: "Enjoy discounts on all orders above ₦20,000",
+        gradient: "bg-gradient-to-br from-red-950 via-red-800 to-red-600", linkTo: "/customer/requests/new?service=laundry", image: LAUNDRY_IMAGE,
+    },
+    {
+        id: "PROMO-3", title: "40%", subtitle: "New Promo", description: "Get discount for every order, only valid for today",
+        gradient: "bg-gradient-to-br from-orange-950 via-orange-700 to-orange-500", linkTo: "/customer/requests/new?service=painting", image: PAINTING_IMAGE,
+    },
+    {
+        id: "PROMO-4", title: "35%", subtitle: "Weekend Special!", description: "Get discount on weekend bookings — limited slots available",
+        gradient: "bg-gradient-to-br from-green-950 via-green-700 to-green-500", linkTo: "/customer/requests/new?service=satellite", image: SATELLITE_IMAGE,
+    },
+];

@@ -1,8 +1,8 @@
 
 export const SWIFTIE_LOGO="/assets/swiftie-logo.svg";
-export const GOOGLE_PLAY_ICON_COLOR="/assets/google-play-icon.svg";
+export const GOOGLE_PLAY_ICON="/assets/google-play-icon.svg";
 export const APPLE_ICON="/assets/apple-logo.svg";
-export const GOOGLE_PLAY_ICON="/assets/google-logo.svg";
+export const GOOGLE_ICON="/assets/google-logo.svg";
 export const FILLED_YELLOW_DOT_GRID="/assets/yellow-dot-grid-filled.svg";
 export const YELLOW_DOT_GRID="/assets/yellow-dot-grid.svg";
 export const FILLED_PURPLE_DOT_GRID="/assets/purple-dot-grid-filled.svg";
@@ -31,6 +31,7 @@ export const REGULAR_USER_IMAGE="/assets/regular-user.svg";
 export const FACEBOOK_ICON="/assets/facebook-icon.svg";
 export const INSTAGRAM_ICON="/assets/instagram-icon.svg";
 export const LINKEDIN_ICON="/assets/linkedin-icon.svg";
+export const X_ICON="/assets/x-logo.svg";
 
 export const MARKETING_BROADCAST="/assets/marketing-broadcast.svg";
 export const FORGET_PASSWORD="/assets/forget-password.svg";

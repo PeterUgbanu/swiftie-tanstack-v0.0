@@ -10,7 +10,6 @@ export const createUserSchema = z.object({
     password: z.string().min(8, "Your password must be at least 8 characters long.")
         .max(128, "Your password cannot exceed 128 characters."),
     confirmPassword: z.string(),
-    role: z.enum(["customer", "artisan"]),
 }).refine((data) => data.password === data.confirmPassword, {
     message: "The passwords don't match. Please try again.", 
     path: ["confirmPassword"],
@@ -37,8 +36,12 @@ export const resetPasswordSchema = z.object({
     path: ["confirmPassword"],
 });
 
+export const setUserRoleSchema = z.object({
+    role: z.enum(["customer", "artisan"]),
+});
 
 export type CreateUser = z.infer<typeof createUserSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+export type SetUserRole = z.infer<typeof setUserRoleSchema>;

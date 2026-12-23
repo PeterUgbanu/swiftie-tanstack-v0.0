@@ -147,6 +147,12 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
     background-clip: text;
     color: transparent;
 }
+.dark .dark\:orange-text-gradient {
+    background: var(--orange-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 .yellow-text-gradient {
     background: var(--yellow-gradient);
     background-clip: text;

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { useLogin } from "#/mutations";
 import { getErrorMessage } from "#/lib/error";
+import { useRedirectByRole } from "#/lib/utils";
 import { loginSchema, type LoginInput } from "#/schema/validators";
 import { AuthMobileImage, AuthShell } from "#/components/shared/auth-shell";
 import { FieldInfo } from "#/components/shared/field-info";
@@ -14,6 +15,8 @@ import { Label } from "#/components/ui/label";
 import { PasswordInput } from "#/components/ui/password";
 import { Checkbox } from "#/components/ui/checkbox";
 import { Skeleton } from "#/components/ui/skeleton";
+import { SocialAuthButton } from "#/components/shared/social-auth-button";
+import { Separator } from "#/components/ui/separator";
 
 
 export const Route = createFileRoute("/login")({
@@ -23,6 +26,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
     const [error, setError] = useState("");
     const loginMutation = useLogin();
+    const redirectByRole = useRedirectByRole();
     const defaultValues: LoginInput = { email: "", password: "", rememberMe: false };
 
     const form = useForm({
@@ -33,9 +37,9 @@ function LoginPage() {
         onSubmit: async({value}) => {
             setError("");
             try {
-                await loginMutation.mutateAsync(value);
+                const result = await loginMutation.mutateAsync(value);
                 toast.success("Logged in successfully");
-                // TODO: navigate to main page
+                await redirectByRole(result.user.role as string);
             } catch (err: unknown) {
                 setError(getErrorMessage(err));
             }
@@ -55,6 +59,17 @@ function LoginPage() {
             >
                 <AuthMobileImage image="broadcast" />
                 <h1 className="text-center lg:text-start font-semibold text-2xl mb-6 lg:mb-8">Welcome back to Swiftie</h1>
+
+                <div className="flex items-center gap-4 my-4">
+                    <SocialAuthButton socialType="google" className="rounded-xl px-12 py-6 flex-1" />
+                    <SocialAuthButton socialType="apple" className="rounded-xl px-12 py-6 flex-1" />
+                </div>
+
+                <div className="flex items-center">
+                    <Separator className="flex-1" />
+                    <p className="mx-3 text-muted-foreground">or</p>
+                    <Separator className="flex-1" />
+                </div>
 
                 <form className="space-y-4"
                     onSubmit={e => {

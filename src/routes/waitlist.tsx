@@ -140,7 +140,7 @@ function WaitlistPage() {
 
     return (
         <MarketingShell>
-            <section className="p-6 md:px-12">
+            <section className="px-6 md:px-12">
                 <div className="max-w-6xl mx-auto">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         <div className="space-y-6">

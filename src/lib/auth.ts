@@ -41,9 +41,15 @@ export const auth = betterAuth({
             gender: { type: "string", required: false, input: true },
             state: { type: "string", required: false, input: true },
             country: { type: "string", required: false, input: true },
-            role: { type: ["customer", "artisan"], required: false, defaultValue: "customer", input: false },
+            role: { type: ["customer", "artisan"], required: false, input: false },
         },
     },
+    // session: {
+    //     cookieCache: {
+    //         enabled: true,
+    //         maxAge: 10 * 60,
+    //     }
+    // },
     plugins: [
         tanstackStartCookies(),
     ]
